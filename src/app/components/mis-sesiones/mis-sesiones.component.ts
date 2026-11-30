@@ -33,9 +33,12 @@ export class MisSesionesComponent implements OnInit {
     this.router.navigate(['/reservar']);
   }
 
-  // El botón de iniciar solo se habilita cuando ya llegó la hora pactada
+    //el botón solo se habilita mientras dura la sesión
   puedeIniciar(sesion: Sesion): boolean {
-    return new Date(sesion.fechaHora) <= new Date();
+    const inicio = new Date(sesion.fechaHora);
+    const fin = new Date(inicio.getTime() + sesion.duracionMinutos * 60000);
+    const ahora = new Date();
+    return ahora >= inicio && ahora <= fin;
   }
 
   puedeCancelar(sesion: Sesion): boolean {
