@@ -1,10 +1,8 @@
 {
   "comun": {
     "idioma": "Idioma",
-    "guardar": "Guardar",
     "cancelar": "Cancelar",
-    "eliminar": "Eliminar",
-    "cargando": "Cargando..."
+    "eliminar": "Eliminar"
   },
   "menu": {
     "materias": "Materias",
