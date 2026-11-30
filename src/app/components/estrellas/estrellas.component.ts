@@ -20,17 +20,20 @@ import { TranslatePipe } from '@ngx-translate/core';
       vertical-align: middle;
     }
 
+    /* Vacía: trazo claro. Llena: tinta con relleno de resaltador, para que se distingan de un vistazo */
     svg {
-      width: 1.1rem;
-      height: 1.1rem;
+      width: 1.25rem;
+      height: 1.25rem;
       fill: none;
-      stroke: var(--color-primario);
-      stroke-width: 1.6;
+      stroke: #9fb0d4;
+      stroke-width: 1.5;
       stroke-linejoin: round;
     }
 
     svg.llena {
       fill: var(--resaltador-amarillo);
+      stroke: var(--color-primario);
+      stroke-width: 1.8;
     }
   `,
 })

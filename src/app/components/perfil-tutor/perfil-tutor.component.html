@@ -22,6 +22,7 @@
         <li *ngFor="let evaluacion of evaluaciones()">
           <p class="cabecera">
             <app-estrellas [valor]="evaluacion.calificacionEstrellas" />
+            <span class="nota" aria-hidden="true">{{ evaluacion.calificacionEstrellas }} / 5</span>
             <span class="fecha">{{ evaluacion.fechaEvaluacion | date: 'dd/MM/yyyy' }}</span>
           </p>
           <p class="comentario" [class.vacio]="!evaluacion.comentario">

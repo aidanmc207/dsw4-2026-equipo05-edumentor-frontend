@@ -52,3 +52,9 @@
   max-width: 65ch;
   margin: 0;
 }
+
+.nota {
+  color: var(--color-primario);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
