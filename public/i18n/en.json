@@ -11,7 +11,8 @@
     "reservar": "Book a session",
     "principal": "Main menu",
     "cerrarSesion": "Sign out",
-    "tutores": "Tutors"
+    "tutores": "Tutors",
+    "sesiones": "Sessions"
   },
   "login": {
     "titulo": "Sign in",
@@ -73,7 +74,9 @@
     "errorCargar": "The sessions could not be loaded.",
     "errorAccion": "The action could not be completed.",
     "evaluar": "Rate",
-    "recursos": "Resources"
+    "recursos": "Resources",
+    "tituloTodas": "All sessions",
+    "descripcionTodas": "Tutoring sessions of all users"
   },
   "reserva": {
     "titulo": "Book a session",

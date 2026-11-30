@@ -1,6 +1,6 @@
 <main class="contenido">
   <div class="encabezado">
-    <h1>{{ 'sesiones.titulo' | translate }}</h1>
+    <h1>{{ (esCoordinador ? 'sesiones.tituloTodas' : 'sesiones.titulo') | translate }}</h1>
     <button type="button" class="principal" *ngIf="rol() === 'ESTUDIANTE'" (click)="irAReservar()">
       {{ 'sesiones.reservar' | translate }}
     </button>
@@ -13,7 +13,7 @@
 
     <div class="tabla-scroll" *ngIf="sesiones().length > 0">
       <table class="tabla">
-        <caption>{{ 'sesiones.descripcion' | translate }}</caption>
+        <caption>{{ (esCoordinador ? 'sesiones.descripcionTodas' : 'sesiones.descripcion') | translate }}</caption>
         <thead>
           <tr>
             <th scope="col">{{ 'sesiones.fecha' | translate }}</th>
@@ -23,7 +23,7 @@
             <th scope="col">{{ 'sesiones.duracion' | translate }}</th>
             <th scope="col">{{ 'sesiones.modalidad' | translate }}</th>
             <th scope="col">{{ 'sesiones.estado' | translate }}</th>
-            <th scope="col">{{ 'sesiones.acciones' | translate }}</th>
+            <th scope="col" *ngIf="!esCoordinador">{{ 'sesiones.acciones' | translate }}</th>
           </tr>
         </thead>
         <tbody>
@@ -37,7 +37,7 @@
             <td>
               <span class="marcador" [ngClass]="'estado-' + sesion.estado">{{ 'estados.' + sesion.estado | translate }}</span>
             </td>
-            <td>
+            <td *ngIf="!esCoordinador">
               <div class="acciones">
                 <ng-container *ngIf="rol() === 'TUTOR'">
                   <ng-container *ngIf="sesion.estado === 'REQUESTED'">

@@ -11,7 +11,8 @@
     "reservar": "Reservar sesión",
     "principal": "Menú principal",
     "cerrarSesion": "Cerrar sesión",
-    "tutores": "Tutores"
+    "tutores": "Tutores",
+    "sesiones": "Sesiones"
   },
   "login": {
     "titulo": "Iniciar sesión",
@@ -73,7 +74,9 @@
     "errorCargar": "No se pudieron cargar las sesiones.",
     "errorAccion": "No se pudo completar la acción.",
     "evaluar": "Evaluar",
-    "recursos": "Recursos"
+    "recursos": "Recursos",
+    "tituloTodas": "Todas las sesiones",
+    "descripcionTodas": "Sesiones de tutoría de todos los usuarios"
   },
   "reserva": {
     "titulo": "Reservar sesión",

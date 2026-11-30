@@ -27,7 +27,7 @@ export const routes: Routes = [
     path: 'sesiones',
     component: MisSesionesComponent,
     canActivate: [sesionGuard, rolGuard],
-    data: { roles: ['ESTUDIANTE', 'TUTOR'] },
+    data: { roles: ['ESTUDIANTE', 'TUTOR', 'COORDINADOR'] },
   },
   {
     path: 'reservar',

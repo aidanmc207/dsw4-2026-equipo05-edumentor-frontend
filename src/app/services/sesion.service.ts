@@ -14,6 +14,11 @@ export class SesionService {
     return this.http.get<Sesion[]>(`${this.baseUrl}/mias`);
   }
 
+  // Solo para el coordinador: todas las sesiones del sistema
+  obtenerTodas(): Observable<Sesion[]> {
+    return this.http.get<Sesion[]>(this.baseUrl);
+  }
+
   reservar(payload: SesionPayload): Observable<Sesion> {
     return this.http.post<Sesion>(this.baseUrl, payload);
   }
