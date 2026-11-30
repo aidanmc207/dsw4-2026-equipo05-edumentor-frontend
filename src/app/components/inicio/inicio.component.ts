@@ -11,13 +11,6 @@ import { AuthService } from '../../services/auth.service';
       <p>{{ 'inicio.ayuda' | translate }}</p>
     </main>
   `,
-  styles: `
-    .contenido {
-      max-width: 60rem;
-      margin: 0 auto;
-      padding: 1.5rem;
-    }
-  `,
 })
 export class InicioComponent {
   nombre = inject(AuthService).nombre;

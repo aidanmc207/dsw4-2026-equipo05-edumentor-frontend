@@ -5,24 +5,43 @@
   gap: 0 1.5rem;
 }
 
+/* La matriz son los cuadros del cuaderno: líneas en los dos sentidos */
 .matriz th,
 .matriz td {
+  min-width: 5.5rem;
+  border: 1px solid var(--color-borde);
   text-align: center;
+}
+
+.matriz thead th {
+  border-bottom: 2px solid var(--color-primario);
 }
 
 .matriz tbody th {
   width: 4.5rem;
-  background: var(--color-fondo);
+  min-width: 4.5rem;
+  color: var(--color-primario);
   font-weight: 600;
 }
 
+/* Las horas disponibles se pintan con resaltador amarillo, que baja de hora en hora por la columna del día */
 .matriz td.disponible {
-  background: #dbe7f3;
+  background: linear-gradient(
+    90deg,
+    transparent 7%,
+    var(--resaltador-amarillo) 7%,
+    var(--resaltador-amarillo) 93%,
+    transparent 93%
+  );
   color: var(--color-primario-oscuro);
   font-weight: 600;
 }
 
-/* Lista de bloques */
+.matriz tbody tr:hover td.disponible {
+  background-color: #f3f6fc;
+}
+
+/* Lista de bloques: renglones del cuaderno */
 .bloques {
   margin: 0;
   padding: 0;
@@ -35,8 +54,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.6rem 0;
+  padding: 0.65rem 0;
   border-bottom: 1px solid var(--color-borde);
+  font-variant-numeric: tabular-nums;
 }
 
 .bloques li:last-child {
@@ -48,7 +68,8 @@
 }
 
 .estado {
-  font-size: 0.875rem;
+  margin-left: 0.35rem;
+  font-size: 0.85rem;
 }
 
 form {
