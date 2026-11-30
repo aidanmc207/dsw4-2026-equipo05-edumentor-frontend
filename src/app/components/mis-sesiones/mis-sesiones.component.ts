@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -22,6 +22,14 @@ export class MisSesionesComponent implements OnInit {
   sesiones = signal<Sesion[]>([]);
   mensaje = signal('');
 
+  // Hora actual como signal: al cambiar cada 30 s, Angular vuelve a revisar si el botón Iniciar se habilita
+  ahora = signal(Date.now());
+
+  constructor() {
+    const reloj = setInterval(() => this.ahora.set(Date.now()), 30000);
+    inject(DestroyRef).onDestroy(() => clearInterval(reloj));
+  }
+
   ngOnInit(): void {
     this.sesionService.obtenerMisSesiones().subscribe({
       next: (data) => this.sesiones.set(data),
@@ -33,11 +41,11 @@ export class MisSesionesComponent implements OnInit {
     this.router.navigate(['/reservar']);
   }
 
-    //el botón solo se habilita mientras dura la sesión
+  // El botón solo se habilita mientras dura la sesión
   puedeIniciar(sesion: Sesion): boolean {
-    const inicio = new Date(sesion.fechaHora);
-    const fin = new Date(inicio.getTime() + sesion.duracionMinutos * 60000);
-    const ahora = new Date();
+    const inicio = new Date(sesion.fechaHora).getTime();
+    const fin = inicio + sesion.duracionMinutos * 60000;
+    const ahora = this.ahora();
     return ahora >= inicio && ahora <= fin;
   }
 
