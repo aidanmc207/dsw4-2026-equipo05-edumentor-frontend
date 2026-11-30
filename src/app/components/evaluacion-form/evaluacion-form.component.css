@@ -1,0 +1,83 @@
+/* Los paneles, los campos y los botones vienen de styles.css */
+.contenido {
+  max-width: 40rem;
+}
+
+.resumen {
+  margin: 0 0 1.25rem;
+  color: var(--color-texto-suave);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.calificacion {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 0.4rem;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.estrellas {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.estrellas label {
+  display: inline-flex;
+  padding: 0.2rem;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.estrellas svg {
+  width: 2.25rem;
+  height: 2.25rem;
+  fill: none;
+  stroke: var(--color-primario);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+/* Las estrellas elegidas se rellenan con el resaltador amarillo */
+.estrellas label.llena svg {
+  fill: var(--resaltador-amarillo);
+}
+
+.estrellas label:hover svg {
+  stroke-width: 2;
+}
+
+/* El radio está oculto, así que el foco del teclado se dibuja en su etiqueta */
+.estrellas input:focus-visible + label {
+  outline: 3px solid var(--color-primario);
+  outline-offset: 2px;
+}
+
+.valor {
+  margin-left: 0.5rem;
+  color: var(--color-primario);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.ayuda {
+  margin: 0;
+  color: var(--color-texto-suave);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
