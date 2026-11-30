@@ -9,6 +9,8 @@
   "menu": {
     "materias": "Subjects",
     "miDisponibilidad": "My availability",
+    "misSesiones": "My sessions",
+    "reservar": "Book a session",
     "principal": "Main menu",
     "cerrarSesion": "Sign out"
   },
@@ -35,6 +37,61 @@
     "FRIDAY": "Friday",
     "SATURDAY": "Saturday",
     "SUNDAY": "Sunday"
+  },
+  "estados": {
+    "REQUESTED": "Requested",
+    "CONFIRMED": "Confirmed",
+    "REJECTED": "Rejected",
+    "CANCELLED": "Cancelled",
+    "IN_SESSION": "In progress",
+    "COMPLETED": "Completed",
+    "REVIEWED": "Reviewed"
+  },
+  "modalidad": {
+    "VIRTUAL": "Online",
+    "PRESENCIAL": "In person"
+  },
+  "sesiones": {
+    "titulo": "My sessions",
+    "descripcion": "Tutoring sessions you take part in",
+    "reservar": "Book a session",
+    "sinSesiones": "You have no sessions yet.",
+    "fecha": "Date and time",
+    "materia": "Subject",
+    "estudiante": "Student",
+    "tutor": "Tutor",
+    "duracion": "Duration",
+    "minutos": "{{n}} min",
+    "modalidad": "Format",
+    "estado": "Status",
+    "acciones": "Actions",
+    "confirmar": "Confirm",
+    "rechazar": "Reject",
+    "cancelar": "Cancel",
+    "iniciar": "Start",
+    "completar": "Complete",
+    "confirmarCancelar": "Cancel the {{materia}} session?",
+    "errorCargar": "The sessions could not be loaded.",
+    "errorAccion": "The action could not be completed."
+  },
+  "reserva": {
+    "titulo": "Book a session",
+    "tutor": "Tutor",
+    "materia": "Subject",
+    "fechaHora": "Date and time",
+    "duracion": "Duration (minutes)",
+    "modalidad": "Format",
+    "elegir": "Select an option",
+    "reservar": "Book",
+    "reservando": "Booking...",
+    "errorTutor": "Select a tutor.",
+    "errorMateria": "Select a subject.",
+    "errorFecha": "Enter the date and time.",
+    "errorFechaPasada": "The date must be in the future.",
+    "errorDuracion": "The duration must be between 30 and 240 minutes.",
+    "revisarCampos": "Check the highlighted fields before booking.",
+    "errorCargarDatos": "The tutors and subjects could not be loaded.",
+    "errorReservar": "The session could not be booked."
   },
   "disponibilidad": {
     "titulo": "My availability",
