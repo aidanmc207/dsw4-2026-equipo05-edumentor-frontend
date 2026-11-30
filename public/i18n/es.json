@@ -72,7 +72,8 @@
     "completar": "Completar",
     "confirmarCancelar": "¿Cancelar la sesión de {{materia}}?",
     "errorCargar": "No se pudieron cargar las sesiones.",
-    "errorAccion": "No se pudo completar la acción."
+    "errorAccion": "No se pudo completar la acción.",
+    "errorFueraDeHora": "Solo se puede iniciar durante el horario de la sesión."
   },
   "reserva": {
     "titulo": "Reservar sesión",

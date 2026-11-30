@@ -50,8 +50,7 @@
                     type="button"
                     class="principal"
                     *ngIf="sesion.estado === 'CONFIRMED'"
-                    [disabled]="!puedeIniciar(sesion)"
-                    (click)="ejecutar(sesion, 'iniciar')"
+                    (click)="iniciar(sesion)"
                   >
                     {{ 'sesiones.iniciar' | translate }}
                   </button>
