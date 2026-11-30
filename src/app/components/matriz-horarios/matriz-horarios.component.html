@@ -43,8 +43,8 @@
                       fin: bloque.horaFin.substring(0, 5),
                     }
             }}
-            <span class="estado">
-              ({{ (bloque.estaActivo ? 'disponibilidad.activo' : 'disponibilidad.inactivo') | translate }})
+            <span class="marcador estado" [ngClass]="bloque.estaActivo ? 'marcador-amarillo' : 'marcador-gris'">
+              {{ (bloque.estaActivo ? 'disponibilidad.activo' : 'disponibilidad.inactivo') | translate }}
             </span>
           </span>
           <span class="acciones">

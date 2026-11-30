@@ -1,16 +1,18 @@
+/* Franja superior en tinta azul, como la portada del cuaderno */
 .barra {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1.5rem;
-  padding: 0.75rem 1.5rem;
-  background: var(--color-panel);
-  border-bottom: 1px solid var(--color-borde);
+  gap: 0.5rem 1.75rem;
+  padding: 0.6rem 1.5rem;
+  background: var(--color-primario);
+  color: #fff;
 }
 
 .marca {
-  color: var(--color-primario);
-  font-weight: 600;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -20,7 +22,8 @@ nav {
 
 ul {
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -29,35 +32,62 @@ ul {
 /* El padding deja los enlaces con al menos 24px de alto, como pide Lighthouse */
 nav a {
   display: inline-block;
-  padding: 0.25rem 0;
-  color: var(--color-texto);
+  padding: 0.3rem 0;
+  border-bottom: 2px solid transparent;
+  color: #dfe6f7;
   text-decoration: none;
 }
 
-nav a:hover,
+nav a:hover {
+  color: #fff;
+}
+
+/* La página actual se marca con el resaltador amarillo como subrayado */
 nav a.activo {
-  color: var(--color-primario);
-  text-decoration: underline;
+  border-bottom-color: var(--resaltador-amarillo);
+  color: #fff;
+  font-weight: 600;
 }
 
 .usuario {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
-  color: var(--color-texto-suave);
+  color: #dfe6f7;
 }
 
 button {
-  padding: 0.375rem 0.75rem;
+  min-height: 2rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid #c9d4f0;
+  border-radius: 2px;
   background: none;
-  border: 1px solid var(--color-borde);
-  border-radius: 4px;
-  color: var(--color-texto);
+  color: #fff;
   font: inherit;
   cursor: pointer;
 }
 
 button:hover {
-  border-color: var(--color-primario);
-  color: var(--color-primario);
+  background: var(--color-primario-oscuro);
+}
+
+/* Sobre la franja azul el anillo de foco va en blanco para que se vea */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+/* En celular: nombre y usuario arriba, el menú en su propia fila */
+@media (max-width: 40rem) {
+  .barra {
+    justify-content: space-between;
+    padding: 0.6rem 1rem;
+  }
+
+  nav {
+    flex-basis: 100%;
+    order: 3;
+  }
 }

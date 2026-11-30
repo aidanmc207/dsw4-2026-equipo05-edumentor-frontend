@@ -5,7 +5,7 @@
 
 /* Marca la fila que se está editando en el formulario */
 tr.editando td {
-  background: #dbe7f3;
+  background: var(--resaltador-amarillo);
 }
 
 form {

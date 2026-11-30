@@ -34,7 +34,9 @@
             <td>{{ sesion.nombreTutor }}</td>
             <td>{{ 'sesiones.minutos' | translate: { n: sesion.duracionMinutos } }}</td>
             <td>{{ 'modalidad.' + sesion.modalidad | translate }}</td>
-            <td>{{ 'estados.' + sesion.estado | translate }}</td>
+            <td>
+              <span class="marcador" [ngClass]="'estado-' + sesion.estado">{{ 'estados.' + sesion.estado | translate }}</span>
+            </td>
             <td>
               <div class="acciones">
                 <ng-container *ngIf="rol() === 'TUTOR'">
