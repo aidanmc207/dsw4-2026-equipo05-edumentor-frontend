@@ -1,0 +1,42 @@
+<main class="contenido">
+  <h1>{{ 'tutores.titulo' | translate }}</h1>
+
+  <p class="alerta" role="alert" *ngIf="mensaje()">{{ mensaje() | translate }}</p>
+
+  <section class="panel">
+    <p class="vacio" *ngIf="tutores().length === 0">{{ 'tutores.sinTutores' | translate }}</p>
+
+    <div class="tabla-scroll" *ngIf="tutores().length > 0">
+      <table class="tabla">
+        <caption>{{ 'tutores.descripcion' | translate }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'tutores.tutor' | translate }}</th>
+            <th scope="col">{{ 'tutores.promedio' | translate }}</th>
+            <th scope="col">{{ 'tutores.evaluaciones' | translate }}</th>
+            <th scope="col">{{ 'tutores.perfil' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let tutor of tutores()">
+            <td>{{ tutor.nombre }} {{ tutor.apellido }}</td>
+            <td>
+              <app-estrellas [valor]="tutor.promedioCalificacion" />
+              <span class="numero-promedio">{{ tutor.promedioCalificacion | number: '1.1-1' }}</span>
+            </td>
+            <td>{{ tutor.totalEvaluaciones }}</td>
+            <td>
+              <a
+                class="secundario"
+                [routerLink]="['/tutores', tutor.id]"
+                [attr.aria-label]="('tutores.verPerfil' | translate) + ' ' + tutor.nombre + ' ' + tutor.apellido"
+              >
+                {{ 'tutores.verPerfil' | translate }}
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>

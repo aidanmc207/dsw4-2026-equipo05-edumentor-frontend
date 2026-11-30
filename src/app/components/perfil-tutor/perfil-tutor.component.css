@@ -1,0 +1,54 @@
+/* Los paneles y los botones vienen de styles.css */
+.contenido {
+  max-width: 44rem;
+}
+
+.promedio p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0;
+}
+
+.promedio .marcador {
+  font-weight: 700;
+}
+
+.total {
+  color: var(--color-texto-suave);
+}
+
+/* Cada evaluación en un renglón del cuaderno */
+.evaluaciones {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.evaluaciones li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.evaluaciones li:last-child {
+  border-bottom: 0;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.3rem;
+}
+
+.fecha {
+  color: var(--color-texto-suave);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.comentario {
+  max-width: 65ch;
+  margin: 0;
+}
