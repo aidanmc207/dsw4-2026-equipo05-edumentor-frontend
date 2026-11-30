@@ -1,0 +1,587 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T04:58:14.799Z",
+  "title": "Design System: EduMentor Hub",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Ballpoint Ink",
+        "canonical": "#1f3b8f",
+        "tonalRamp": [
+          "#101a39",
+          "#152452",
+          "#192d6a",
+          "#1c3580",
+          "#1f3b8f",
+          "#6d80b6",
+          "#b1bad8",
+          "#e4e7f2"
+        ]
+      },
+      "ink-deep": {
+        "role": "primary",
+        "displayName": "Pressed Ink",
+        "canonical": "#172c6b",
+        "tonalRamp": [
+          "#0e162e",
+          "#111c40",
+          "#132251",
+          "#152861",
+          "#172c6b",
+          "#68769f",
+          "#aeb5cb",
+          "#e3e6ed"
+        ]
+      },
+      "ink-wash": {
+        "role": "primary",
+        "displayName": "Ink Wash",
+        "canonical": "#eef2fb",
+        "tonalRamp": [
+          "#4e5159",
+          "#7c7f88",
+          "#aaadb6",
+          "#d3d6df",
+          "#eef2fb",
+          "#f4f7fc",
+          "#f9fafe",
+          "#fdfdff"
+        ]
+      },
+      "highlighter-yellow": {
+        "role": "secondary",
+        "displayName": "Highlighter Yellow",
+        "canonical": "#fff27a",
+        "tonalRamp": [
+          "#545133",
+          "#857f47",
+          "#b6ad5b",
+          "#e2d66e",
+          "#fff27a",
+          "#fff7a9",
+          "#fffad0",
+          "#fffdef"
+        ]
+      },
+      "highlighter-blue": {
+        "role": "secondary",
+        "displayName": "Highlighter Blue",
+        "canonical": "#c4e0ff",
+        "tonalRamp": [
+          "#424c5b",
+          "#67768a",
+          "#8ca0b9",
+          "#aec7e3",
+          "#c4e0ff",
+          "#d9ebff",
+          "#eaf4ff",
+          "#f8fbff"
+        ]
+      },
+      "highlighter-green": {
+        "role": "secondary",
+        "displayName": "Highlighter Green",
+        "canonical": "#c3f0c1",
+        "tonalRamp": [
+          "#425048",
+          "#677e6b",
+          "#8cac8d",
+          "#add5ac",
+          "#c3f0c1",
+          "#d8f5d7",
+          "#eafae9",
+          "#f8fdf8"
+        ]
+      },
+      "highlighter-pink": {
+        "role": "secondary",
+        "displayName": "Highlighter Pink",
+        "canonical": "#ffcfe1",
+        "tonalRamp": [
+          "#544752",
+          "#856e7b",
+          "#b695a4",
+          "#e2b8c8",
+          "#ffcfe1",
+          "#ffe0ec",
+          "#ffeef5",
+          "#fff9fb"
+        ]
+      },
+      "highlighter-gray": {
+        "role": "secondary",
+        "displayName": "Highlighter Gray",
+        "canonical": "#e3e6eb",
+        "tonalRamp": [
+          "#4b4d55",
+          "#777980",
+          "#a2a5ab",
+          "#c9ccd1",
+          "#e3e6eb",
+          "#edeff2",
+          "#f5f6f8",
+          "#fcfcfd"
+        ]
+      },
+      "error": {
+        "role": "tertiary",
+        "displayName": "Correction Red",
+        "canonical": "#b3261e",
+        "tonalRamp": [
+          "#3d1417",
+          "#5f1919",
+          "#801e1b",
+          "#9f231d",
+          "#b3261e",
+          "#ce726d",
+          "#e4b3b0",
+          "#f6e5e4"
+        ]
+      },
+      "error-wash": {
+        "role": "tertiary",
+        "displayName": "Correction Wash",
+        "canonical": "#fdeceb",
+        "tonalRamp": [
+          "#534f55",
+          "#847c80",
+          "#b4a9ab",
+          "#e0d1d1",
+          "#fdeceb",
+          "#fef3f2",
+          "#fef8f8",
+          "#fffdfd"
+        ]
+      },
+      "page": {
+        "role": "neutral",
+        "displayName": "Notebook Page",
+        "canonical": "#f7f9fd",
+        "tonalRamp": [
+          "#51535a",
+          "#818389",
+          "#b0b2b7",
+          "#dbdde1",
+          "#f7f9fd",
+          "#fafbfe",
+          "#fcfdfe",
+          "#fefeff"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#54555b",
+          "#85868a",
+          "#b6b6b9",
+          "#e2e2e3",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
+        ]
+      },
+      "rule-line": {
+        "role": "neutral",
+        "displayName": "Ruled Line",
+        "canonical": "#cdd8ec",
+        "tonalRamp": [
+          "#454955",
+          "#6c7280",
+          "#939bab",
+          "#b6c0d2",
+          "#cdd8ec",
+          "#dfe6f3",
+          "#eef1f8",
+          "#f9fafd"
+        ]
+      },
+      "field-stroke": {
+        "role": "neutral",
+        "displayName": "Field Stroke",
+        "canonical": "#7a849a",
+        "tonalRamp": [
+          "#2c303c",
+          "#424857",
+          "#586072",
+          "#6d768a",
+          "#7a849a",
+          "#a9afbd",
+          "#d0d4dc",
+          "#eff0f3"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#22262e",
+        "tonalRamp": [
+          "#11141c",
+          "#161921",
+          "#1b1e26",
+          "#1f232b",
+          "#22262e",
+          "#6f7277",
+          "#b2b3b6",
+          "#e4e5e6"
+        ]
+      },
+      "graphite-soft": {
+        "role": "neutral",
+        "displayName": "Soft Graphite",
+        "canonical": "#4d5563",
+        "tonalRamp": [
+          "#1e222c",
+          "#2c313c",
+          "#393f4b",
+          "#454c5a",
+          "#4d5563",
+          "#8b919a",
+          "#c1c4c8",
+          "#eaebec"
+        ]
+      },
+      "row-hover": {
+        "role": "neutral",
+        "displayName": "Row Hover",
+        "canonical": "#f3f6fc",
+        "tonalRamp": [
+          "#50525a",
+          "#7f8188",
+          "#adb0b6",
+          "#d7dae0",
+          "#f3f6fc",
+          "#f7f9fd",
+          "#fbfcfe",
+          "#fefeff"
+        ]
+      },
+      "band-text": {
+        "role": "neutral",
+        "displayName": "Band Text",
+        "canonical": "#dfe6f7",
+        "tonalRamp": [
+          "#4a4d58",
+          "#757986",
+          "#9fa5b3",
+          "#c5ccdc",
+          "#dfe6f7",
+          "#eaeffa",
+          "#f4f6fc",
+          "#fbfcfe"
+        ]
+      },
+      "band-button-stroke": {
+        "role": "neutral",
+        "displayName": "Band Button Stroke",
+        "canonical": "#c9d4f0",
+        "tonalRamp": [
+          "#434856",
+          "#6a7082",
+          "#9098ae",
+          "#b2bcd6",
+          "#c9d4f0",
+          "#dce3f5",
+          "#ecf0fa",
+          "#f9fafd"
+        ]
+      },
+      "disabled-stroke": {
+        "role": "neutral",
+        "displayName": "Disabled Stroke",
+        "canonical": "#b9c0cc",
+        "tonalRamp": [
+          "#3f424b",
+          "#626670",
+          "#858a95",
+          "#a4aab6",
+          "#b9c0cc",
+          "#d2d6de",
+          "#e7e9ed",
+          "#f7f7f9"
+        ]
+      },
+      "disabled-fill": {
+        "role": "neutral",
+        "displayName": "Disabled Fill",
+        "canonical": "#eef0f4",
+        "tonalRamp": [
+          "#4e5057",
+          "#7c7e84",
+          "#aaacb1",
+          "#d3d5d9",
+          "#eef0f4",
+          "#f4f5f8",
+          "#f9fafb",
+          "#fdfdfe"
+        ]
+      },
+      "disabled-text": {
+        "role": "neutral",
+        "displayName": "Disabled Text",
+        "canonical": "#5d6573",
+        "tonalRamp": [
+          "#232731",
+          "#343944",
+          "#444a57",
+          "#535a68",
+          "#5d6573",
+          "#969ba4",
+          "#c6c9ce",
+          "#ecedee"
+        ]
+      },
+      "grid-line": {
+        "role": "neutral",
+        "displayName": "Grid Line",
+        "canonical": "rgba(70, 110, 190, 0.18)",
+        "tonalRamp": [
+          "#1c2947",
+          "#283d69",
+          "#34518b",
+          "#3f62aa",
+          "#466ebe",
+          "#87a1d5",
+          "#becce8",
+          "#e9eef7"
+        ]
+      },
+      "margin-red": {
+        "role": "neutral",
+        "displayName": "Margin Red",
+        "canonical": "rgba(224, 70, 75, 0.55)",
+        "tonalRamp": [
+          "#4a1d25",
+          "#752930",
+          "#a0353b",
+          "#c63f44",
+          "#e0464b",
+          "#eb878a",
+          "#f4bec0",
+          "#fbe9e9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Page title",
+        "purpose": "The one h1 per screen, ink, double-underlined."
+      },
+      "title": {
+        "displayName": "Section title",
+        "purpose": "h2 inside sheets, ink."
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "EduMentor Hub on the ink band and login strip."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running text."
+      },
+      "table": {
+        "displayName": "Table",
+        "purpose": "Table cells, tabular figures."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels and legends."
+      },
+      "column-head": {
+        "displayName": "Column head",
+        "purpose": "Table header cells, ink."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Dates, URLs, helper text in soft graphite."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet-lift",
+        "value": "0 1px 2px rgba(31, 59, 143, 0.08), 0 6px 16px rgba(31, 59, 143, 0.06)",
+        "purpose": "Every .panel."
+      },
+      {
+        "name": "login-sheet-lift",
+        "value": "0 1px 2px rgba(31, 59, 143, 0.08), 0 10px 24px rgba(31, 59, 143, 0.08)",
+        "purpose": "The login card."
+      }
+    ],
+    "focus": [
+      {
+        "name": "ring-paper",
+        "value": "outline: 3px solid #1f3b8f; outline-offset: 2px",
+        "purpose": "Fields, buttons and links on paper."
+      },
+      {
+        "name": "ring-band",
+        "value": "outline: 3px solid #fff; outline-offset: 2px",
+        "purpose": "Menu links and logout on the ink band."
+      },
+      {
+        "name": "ring-two-tone",
+        "value": "outline: 3px solid #fff; outline-offset: 0; box-shadow: 0 0 0 6px #1f3b8f",
+        "purpose": "Language select, which sits on the band and on white."
+      }
+    ],
+    "surfaces": [
+      {
+        "name": "grid-paper",
+        "value": "background-color: #f7f9fd; background-image: linear-gradient(rgba(70,110,190,0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(70,110,190,0.18) 1px, transparent 1px); background-size: 24px 24px",
+        "purpose": "body ground."
+      },
+      {
+        "name": "margin-rule",
+        "value": "2px rgba(224,70,75,0.55) line inside every .panel at --margen-x (1.25rem; 0.75rem on phones)",
+        "purpose": "Notebook margin."
+      }
+    ],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "login-narrow",
+        "value": "max-width: 30rem"
+      },
+      {
+        "name": "phone",
+        "value": "max-width: 40rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink-filled main action; one per sheet or form (.principal).",
+      "html": "<button class=\"ds-principal\">Reservar</button>",
+      "css": ".ds-principal{min-height:2.25rem;padding:0.4rem 0.9rem;border-radius:2px;font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--color-primario);background:var(--color-primario);color:#fff}.ds-principal:hover:not(:disabled){background:var(--color-primario-oscuro)}.ds-principal:focus-visible{outline:3px solid var(--color-primario);outline-offset:2px;}.ds-principal:disabled{border-color:#b9c0cc;background:#eef0f4;color:#5d6573;cursor:not-allowed}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ink outline for every other action (.secundario).",
+      "html": "<button class=\"ds-secundario\">Cancelar</button>",
+      "css": ".ds-secundario{min-height:2.25rem;padding:0.4rem 0.9rem;border-radius:2px;font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--color-primario);background:var(--color-panel);color:var(--color-primario)}.ds-secundario:hover:not(:disabled){background:#eef2fb}.ds-secundario:focus-visible{outline:3px solid var(--color-primario);outline-offset:2px;}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Red outline for reject, cancel or delete (.peligro).",
+      "html": "<button class=\"ds-peligro\">Rechazar</button>",
+      "css": ".ds-peligro{min-height:2.25rem;padding:0.4rem 0.9rem;border-radius:2px;font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--color-error);background:var(--color-panel);color:var(--color-error)}.ds-peligro:hover:not(:disabled){background:var(--color-error-fondo)}.ds-peligro:focus-visible{outline:3px solid var(--color-primario);outline-offset:2px;}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Label, control and optional error message stacked (.campo, .campo-error).",
+      "html": "<div class=\"ds-campo\"><label for=\"ds-n\">Nombre</label><input id=\"ds-n\" aria-invalid=\"true\" placeholder=\"Cálculo I\"><p class=\"ds-campo-error\">El nombre es obligatorio.</p></div>",
+      "css": ".ds-campo{display:flex;flex-direction:column;gap:0.3rem;max-width:20rem}.ds-campo label{color:var(--color-texto);font-size:0.875rem;font-weight:600}.ds-campo input{padding:0.55rem 0.75rem;border:1px solid #7a849a;border-radius:2px;background:var(--color-panel);color:var(--color-texto);font:inherit}.ds-campo input[aria-invalid='true']{border-color:var(--color-error)}.ds-campo input:focus-visible{outline:3px solid var(--color-primario);outline-offset:2px;}.ds-campo-error{margin:0;color:var(--color-error);font-size:0.875rem}"
+    },
+    {
+      "name": "Header Band",
+      "kind": "nav",
+      "refersTo": "header-band",
+      "description": "Ink band with brand, menu (active link underlined in yellow) and user controls; white focus ring.",
+      "html": "<header class=\"ds-barra\"><a class=\"ds-marca\" href=\"#\">EduMentor Hub</a><nav><a class=\"ds-activo\" href=\"#\">Materias</a><a href=\"#\">Mis sesiones</a></nav><button class=\"ds-salir\">Cerrar sesión</button></header>",
+      "css": ".ds-barra{display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem 1.75rem;padding:0.6rem 1.5rem;background:var(--color-primario);color:#fff}.ds-marca{color:#fff;font-size:1.05rem;font-weight:700;text-decoration:none}.ds-barra nav{flex:1;display:flex;gap:0.25rem 1.25rem}.ds-barra nav a{padding:0.3rem 0;border-bottom:2px solid transparent;color:#dfe6f7;text-decoration:none}.ds-barra nav a:hover{color:#fff}.ds-barra nav a.ds-activo{border-bottom-color:var(--resaltador-amarillo);color:#fff;font-weight:600}.ds-salir{min-height:2rem;padding:0.3rem 0.8rem;border:1px solid #c9d4f0;border-radius:2px;background:none;color:#fff;font:inherit;cursor:pointer}.ds-salir:hover{background:var(--color-primario-oscuro)}.ds-barra a:focus-visible,.ds-salir:focus-visible{outline:3px solid #fff;outline-offset:2px}"
+    },
+    {
+      "name": "Sheet",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "White notebook sheet with a faint ink-tinted lift (.panel).",
+      "html": "<section class=\"ds-panel\"><h2>Próximas sesiones</h2><p class=\"ds-vacio\">Todavía no hay sesiones.</p></section>",
+      "css": ".ds-panel{padding:1.25rem 1.5rem;background:var(--color-panel);border:1px solid var(--color-borde);border-radius:2px;box-shadow:0 1px 2px rgba(31,59,143,0.08),0 6px 16px rgba(31,59,143,0.06)}.ds-panel h2{margin:0 0 1rem;color:var(--color-primario);font-size:1.125rem}.ds-vacio{margin:0;color:var(--color-texto-suave)}"
+    },
+    {
+      "name": "Highlighter Mark",
+      "kind": "chip",
+      "refersTo": "highlighter-mark",
+      "description": "Flat highlighter stroke behind state text; colour set by state class (.marcador .estado-*).",
+      "html": "<p><span class=\"ds-marcador ds-req\">Solicitada</span> <span class=\"ds-marcador ds-conf\">Confirmada</span> <span class=\"ds-marcador ds-comp\">Completada</span> <span class=\"ds-marcador ds-rej\">Rechazada</span> <span class=\"ds-marcador ds-canc\">Cancelada</span></p>",
+      "css": ".ds-marcador{padding:0.05rem 0.35rem;white-space:nowrap;color:var(--color-texto);background:linear-gradient(transparent 14%,var(--m,var(--resaltador-amarillo)) 14%,var(--m,var(--resaltador-amarillo)) 86%,transparent 86%)}.ds-req{--m:var(--resaltador-amarillo)}.ds-conf{--m:var(--resaltador-azul)}.ds-comp{--m:var(--resaltador-verde)}.ds-rej{--m:var(--resaltador-rosa)}.ds-canc{--m:var(--resaltador-rosa)}"
+    },
+    {
+      "name": "Double-underlined Title",
+      "kind": "custom",
+      "refersTo": "headline",
+      "description": "Page h1 in ink with a 4px double underline as wide as the words.",
+      "html": "<h1 class=\"ds-h1\">Mis sesiones</h1>",
+      "css": ".ds-h1{display:inline-block;margin:0;padding-bottom:0.2rem;border-bottom:4px double var(--color-primario);color:var(--color-primario);font-size:1.6rem;line-height:1.25}"
+    },
+    {
+      "name": "Ruled Table",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Lined-page table with ink header rule and tabular figures (.tabla).",
+      "html": "<table class=\"ds-tabla\"><thead><tr><th>Fecha</th><th>Estado</th></tr></thead><tbody><tr><td>12/11 14:00</td><td>Confirmada</td></tr><tr><td>14/11 09:00</td><td>Solicitada</td></tr></tbody></table>",
+      "css": ".ds-tabla{width:100%;border-collapse:collapse;font-size:0.9rem;font-variant-numeric:tabular-nums}.ds-tabla th,.ds-tabla td{padding:0.5rem;border-bottom:1px solid var(--color-borde);text-align:left;white-space:nowrap}.ds-tabla thead th{border-bottom:2px solid var(--color-primario);color:var(--color-primario);font-size:0.8rem;font-weight:700}.ds-tabla tbody tr:hover td{background:#f3f6fc}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Grid Notebook",
+    "overview": "Every screen is a page of the student's own squared notebook. The ground is cool white paper with a faint blue 24px grid; content sits on plain white sheets; headings, links, primary actions and the top band are written in ballpoint-ink blue; body text is graphite. The one place colour carries meaning is the highlighter: state and availability are painted as a flat highlighter stroke behind the ink text.\n\nThe system is deliberately small and explainable in one sentence, built with plain CSS only (no UI framework, no extra library). All shared pieces live in `src/styles.css`; component stylesheets only add layout for their own screen. Density is moderate: short repeated tasks (check sessions, book, publish availability, edit the catalog) on one sheet per task, with tables as the main content.\n\nIt rejects the category default of white SaaS cards floating on gray behind a lone blue button. Corners stay nearly square (2px), lines are 1px rules, and decoration is limited to what a real notebook has: the grid, the red margin, the double underline, the highlighter.",
+    "keyCharacteristics": [
+      "Grid-paper page ground (two 1px linear gradients on a 24px cell).",
+      "White sheets (`.panel`) with a 1px blue-gray rule and a faint ink-tinted lift.",
+      "Page titles double-underlined in ink (4px `double` border).",
+      "Ink-blue header band with the brand, menu and user controls.",
+      "Highlighter strokes (`.marcador`) as the only colour that means something.",
+      "Red notebook margin rule beside the content column on wide screens.",
+      "System sans throughout; tabular figures for times, dates and numbers."
+    ],
+    "rules": [
+      {
+        "name": "The Highlighter Rule",
+        "body": "Highlighter tints mark state, availability, the current item or the chosen value, and nothing else. Never use them as section backgrounds or decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The State Map Rule",
+        "body": "Session state always maps the same way: REQUESTED yellow, CONFIRMED and IN_SESSION blue, COMPLETED and REVIEWED green, REJECTED and CANCELLED pink. Use `class=\"marcador estado-{STATE}\"` (via `[ngClass]=\"'estado-' + estado\"`) instead of choosing a colour by hand. The state is always written as text inside the mark; colour never stands alone.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Ink Rule",
+        "body": "Blue ink is the only accent. Links, titles and actions share it; no second brand colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Any time, date, count or rating uses `font-variant-numeric: tabular-nums` so columns line up like a ruled page.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Only Rule",
+        "body": "Only sheets lift. Buttons, fields, tables, marks and the band are flat; state shows through fill and line, never through a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do start every internal screen with `<main class=\"contenido\">`, then a single `h1` (it gets the double underline automatically), then one `.panel` per task.",
+      "Do build from the shared classes in `src/styles.css` (`.panel`, `.tabla`, `.campo`, `.principal`, `.secundario`, `.peligro`, `.acciones`, `.alerta`, `.vacio`, `.marcador`) and keep component CSS to layout only.",
+      "Do use `var(--color-...)` and `var(--resaltador-...)` tokens instead of new hex values.",
+      "Do show any state with `.marcador` plus its `estado-*` or colour modifier, with the state written as text.",
+      "Do keep exactly one `.principal` per sheet or form; other actions are `.secundario`, destructive ones `.peligro`.",
+      "Do keep the 3px ink focus ring with 2px offset on paper, and switch to a white ring for anything placed on the ink band.",
+      "Do wrap tables in `.tabla-scroll` and use tabular figures for times, dates and counts.",
+      "Do mark field errors with `aria-invalid=\"true\"` plus `.campo-error`."
+    ],
+    "donts": [
+      "Don't use highlighter colours for decoration, section backgrounds or buttons.",
+      "Don't add a second accent colour, gradients other than the grid and highlighter strokes, or rounded corners beyond 2px.",
+      "Don't add shadows to anything but sheets.",
+      "Don't add a UI framework, icon font or extra library; the system is plain CSS.",
+      "Don't let colour carry state alone; the mark always holds the state's text.",
+      "Don't redefine `.panel`, `.campo` or button styles inside a component stylesheet."
+    ]
+  }
+}
