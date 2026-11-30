@@ -72,8 +72,7 @@
     "completar": "Complete",
     "confirmarCancelar": "Cancel the {{materia}} session?",
     "errorCargar": "The sessions could not be loaded.",
-    "errorAccion": "The action could not be completed.",
-    "errorFueraDeHora": "A session can only be started during its scheduled time."
+    "errorAccion": "The action could not be completed."
   },
   "reserva": {
     "titulo": "Book a session",
