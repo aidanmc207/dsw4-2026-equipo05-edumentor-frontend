@@ -36,10 +36,10 @@ Los crea el backend la primera vez que arranca. Todos tienen la contraseña `Edu
 
 | Correo | Rol | Qué ve en el menú |
 |---|---|---|
-| coordinador@ucr.ac.cr | COORDINADOR | Materias (puede crear, editar y eliminar) |
-| tutor@ucr.ac.cr | TUTOR | Materias, Mi disponibilidad, Mis sesiones |
-| tutora@ucr.ac.cr | TUTOR | Materias, Mi disponibilidad, Mis sesiones |
-| estudiante@ucr.ac.cr | ESTUDIANTE | Materias, Mis sesiones, Reservar sesión |
+| coordinador@ucr.ac.cr | COORDINADOR | Materias (puede crear, editar y eliminar), Sesiones, Tutores |
+| tutor@ucr.ac.cr | TUTOR | Materias, Mi disponibilidad, Mis sesiones, Tutores |
+| tutora@ucr.ac.cr | TUTOR | Materias, Mi disponibilidad, Mis sesiones, Tutores |
+| estudiante@ucr.ac.cr | ESTUDIANTE | Materias, Mis sesiones, Reservar sesión, Tutores |
 
 ## Pantallas
 
@@ -50,7 +50,11 @@ Los crea el backend la primera vez que arranca. Todos tienen la contraseña `Edu
 | `/materias` | Cualquiera con sesión | Catálogo de materias; el coordinador lo administra |
 | `/disponibilidad` | TUTOR | Matriz de horarios y bloques de disponibilidad |
 | `/reservar` | ESTUDIANTE | Formulario para reservar una sesión |
-| `/sesiones` | ESTUDIANTE y TUTOR | Mis sesiones, con las acciones según el estado |
+| `/sesiones` | ESTUDIANTE, TUTOR y COORDINADOR | Mis sesiones, con las acciones según el estado. El coordinador ve todas las sesiones en modo lectura |
+| `/sesiones/:id/evaluar` | ESTUDIANTE | Evaluar una sesión completada con 1 a 5 estrellas y un comentario opcional |
+| `/sesiones/:id/recursos` | ESTUDIANTE y TUTOR | Enlaces de estudio de la sesión; el tutor los agrega y elimina |
+| `/tutores` | Cualquiera con sesión | Tutores con su calificación promedio |
+| `/tutores/:id` | Cualquiera con sesión | Perfil del tutor: promedio y evaluaciones recibidas |
 
 Si alguien entra a una ruta sin sesión lo manda a `/login`, y si su rol no tiene permiso lo manda a `/inicio`.
 
@@ -66,7 +70,7 @@ Carpetas dentro de `src/app`: `components`, `services`, `models`, `guards` e `in
 
 ## Accesibilidad
 
-La auditoría de Lighthouse de las vistas principales está en `docs/lighthouse/`, con los reportes y las capturas. Login, inicio, materias y disponibilidad sacaron 100 en accesibilidad.
+La auditoría de Lighthouse está en `docs/lighthouse/`: un reporte HTML por pantalla y un `README.md` con el resumen. Las 10 pantallas sacaron 100 en accesibilidad, en modo celular y con la sesión del rol que corresponde.
 
 ## Pruebas
 
