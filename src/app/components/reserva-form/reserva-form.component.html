@@ -1,0 +1,93 @@
+<main class="contenido">
+  <h1>{{ 'reserva.titulo' | translate }}</h1>
+
+  <p class="alerta" role="alert" *ngIf="mensaje()">{{ mensaje() | translate }}</p>
+
+  <section class="panel">
+    <form [formGroup]="form" (ngSubmit)="reservar()" novalidate>
+      <div class="campo">
+        <label for="tutorId">{{ 'reserva.tutor' | translate }}</label>
+        <select
+          id="tutorId"
+          formControlName="tutorId"
+          [attr.aria-invalid]="invalido('tutorId')"
+          [attr.aria-describedby]="invalido('tutorId') ? 'tutorId-error' : null"
+        >
+          <option [ngValue]="null" disabled>{{ 'reserva.elegir' | translate }}</option>
+          <option *ngFor="let tutor of tutores()" [ngValue]="tutor.id">{{ tutor.nombre }} {{ tutor.apellido }}</option>
+        </select>
+        <p class="campo-error" id="tutorId-error" *ngIf="invalido('tutorId')">
+          {{ 'reserva.errorTutor' | translate }}
+        </p>
+      </div>
+
+      <div class="campo">
+        <label for="materiaId">{{ 'reserva.materia' | translate }}</label>
+        <select
+          id="materiaId"
+          formControlName="materiaId"
+          [attr.aria-invalid]="invalido('materiaId')"
+          [attr.aria-describedby]="invalido('materiaId') ? 'materiaId-error' : null"
+        >
+          <option [ngValue]="null" disabled>{{ 'reserva.elegir' | translate }}</option>
+          <option *ngFor="let materia of materias()" [ngValue]="materia.id">
+            {{ materia.codigoMateria }} - {{ materia.nombreMateria }}
+          </option>
+        </select>
+        <p class="campo-error" id="materiaId-error" *ngIf="invalido('materiaId')">
+          {{ 'reserva.errorMateria' | translate }}
+        </p>
+      </div>
+
+      <div class="campo">
+        <label for="fechaHora">{{ 'reserva.fechaHora' | translate }}</label>
+        <input
+          id="fechaHora"
+          type="datetime-local"
+          formControlName="fechaHora"
+          [attr.aria-invalid]="invalido('fechaHora')"
+          [attr.aria-describedby]="invalido('fechaHora') ? 'fechaHora-error' : null"
+        />
+        <p class="campo-error" id="fechaHora-error" *ngIf="invalido('fechaHora')">
+          {{
+            (form.controls.fechaHora.hasError('fechaPasada') ? 'reserva.errorFechaPasada' : 'reserva.errorFecha')
+              | translate
+          }}
+        </p>
+      </div>
+
+      <div class="campo">
+        <label for="duracionMinutos">{{ 'reserva.duracion' | translate }}</label>
+        <input
+          id="duracionMinutos"
+          type="number"
+          min="30"
+          max="240"
+          step="15"
+          formControlName="duracionMinutos"
+          [attr.aria-invalid]="invalido('duracionMinutos')"
+          [attr.aria-describedby]="invalido('duracionMinutos') ? 'duracionMinutos-error' : null"
+        />
+        <p class="campo-error" id="duracionMinutos-error" *ngIf="invalido('duracionMinutos')">
+          {{ 'reserva.errorDuracion' | translate }}
+        </p>
+      </div>
+
+      <div class="campo">
+        <label for="modalidad">{{ 'reserva.modalidad' | translate }}</label>
+        <select id="modalidad" formControlName="modalidad">
+          <option *ngFor="let modalidad of modalidades" [value]="modalidad">
+            {{ 'modalidad.' + modalidad | translate }}
+          </option>
+        </select>
+      </div>
+
+      <div class="botones">
+        <button type="submit" class="principal" [disabled]="enviando()">
+          {{ (enviando() ? 'reserva.reservando' : 'reserva.reservar') | translate }}
+        </button>
+        <button type="button" class="secundario" (click)="volver()">{{ 'comun.cancelar' | translate }}</button>
+      </div>
+    </form>
+  </section>
+</main>

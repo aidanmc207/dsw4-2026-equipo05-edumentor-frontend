@@ -1,0 +1,77 @@
+<main class="contenido">
+  <div class="encabezado">
+    <h1>{{ 'sesiones.titulo' | translate }}</h1>
+    <button type="button" class="principal" *ngIf="rol() === 'ESTUDIANTE'" (click)="irAReservar()">
+      {{ 'sesiones.reservar' | translate }}
+    </button>
+  </div>
+
+  <p class="alerta" role="alert" *ngIf="mensaje()">{{ mensaje() | translate }}</p>
+
+  <section class="panel">
+    <p class="vacio" *ngIf="sesiones().length === 0">{{ 'sesiones.sinSesiones' | translate }}</p>
+
+    <div class="tabla-scroll" *ngIf="sesiones().length > 0">
+      <table class="tabla">
+        <caption>{{ 'sesiones.descripcion' | translate }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'sesiones.fecha' | translate }}</th>
+            <th scope="col">{{ 'sesiones.materia' | translate }}</th>
+            <th scope="col">{{ 'sesiones.estudiante' | translate }}</th>
+            <th scope="col">{{ 'sesiones.tutor' | translate }}</th>
+            <th scope="col">{{ 'sesiones.duracion' | translate }}</th>
+            <th scope="col">{{ 'sesiones.modalidad' | translate }}</th>
+            <th scope="col">{{ 'sesiones.estado' | translate }}</th>
+            <th scope="col">{{ 'sesiones.acciones' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let sesion of sesiones()">
+            <td>{{ sesion.fechaHora | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ sesion.nombreMateria }}</td>
+            <td>{{ sesion.nombreEstudiante }}</td>
+            <td>{{ sesion.nombreTutor }}</td>
+            <td>{{ 'sesiones.minutos' | translate: { n: sesion.duracionMinutos } }}</td>
+            <td>{{ 'modalidad.' + sesion.modalidad | translate }}</td>
+            <td>{{ 'estados.' + sesion.estado | translate }}</td>
+            <td>
+              <div class="acciones">
+                <ng-container *ngIf="rol() === 'TUTOR'">
+                  <ng-container *ngIf="sesion.estado === 'REQUESTED'">
+                    <button type="button" class="principal" (click)="ejecutar(sesion, 'confirmar')">
+                      {{ 'sesiones.confirmar' | translate }}
+                    </button>
+                    <button type="button" class="secundario" (click)="ejecutar(sesion, 'rechazar')">
+                      {{ 'sesiones.rechazar' | translate }}
+                    </button>
+                  </ng-container>
+                  <button
+                    type="button"
+                    class="principal"
+                    *ngIf="sesion.estado === 'CONFIRMED'"
+                    [disabled]="!puedeIniciar(sesion)"
+                    (click)="ejecutar(sesion, 'iniciar')"
+                  >
+                    {{ 'sesiones.iniciar' | translate }}
+                  </button>
+                  <button
+                    type="button"
+                    class="principal"
+                    *ngIf="sesion.estado === 'IN_SESSION'"
+                    (click)="ejecutar(sesion, 'completar')"
+                  >
+                    {{ 'sesiones.completar' | translate }}
+                  </button>
+                </ng-container>
+                <button type="button" class="peligro" *ngIf="puedeCancelar(sesion)" (click)="cancelar(sesion)">
+                  {{ 'sesiones.cancelar' | translate }}
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>

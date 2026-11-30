@@ -9,6 +9,8 @@
   "menu": {
     "materias": "Materias",
     "miDisponibilidad": "Mi disponibilidad",
+    "misSesiones": "Mis sesiones",
+    "reservar": "Reservar sesión",
     "principal": "Menú principal",
     "cerrarSesion": "Cerrar sesión"
   },
@@ -35,6 +37,61 @@
     "FRIDAY": "Viernes",
     "SATURDAY": "Sábado",
     "SUNDAY": "Domingo"
+  },
+  "estados": {
+    "REQUESTED": "Solicitada",
+    "CONFIRMED": "Confirmada",
+    "REJECTED": "Rechazada",
+    "CANCELLED": "Cancelada",
+    "IN_SESSION": "En curso",
+    "COMPLETED": "Completada",
+    "REVIEWED": "Evaluada"
+  },
+  "modalidad": {
+    "VIRTUAL": "Virtual",
+    "PRESENCIAL": "Presencial"
+  },
+  "sesiones": {
+    "titulo": "Mis sesiones",
+    "descripcion": "Sesiones de tutoría en las que participa",
+    "reservar": "Reservar sesión",
+    "sinSesiones": "Todavía no tiene sesiones.",
+    "fecha": "Fecha y hora",
+    "materia": "Materia",
+    "estudiante": "Estudiante",
+    "tutor": "Tutor",
+    "duracion": "Duración",
+    "minutos": "{{n}} min",
+    "modalidad": "Modalidad",
+    "estado": "Estado",
+    "acciones": "Acciones",
+    "confirmar": "Confirmar",
+    "rechazar": "Rechazar",
+    "cancelar": "Cancelar",
+    "iniciar": "Iniciar",
+    "completar": "Completar",
+    "confirmarCancelar": "¿Cancelar la sesión de {{materia}}?",
+    "errorCargar": "No se pudieron cargar las sesiones.",
+    "errorAccion": "No se pudo completar la acción."
+  },
+  "reserva": {
+    "titulo": "Reservar sesión",
+    "tutor": "Tutor",
+    "materia": "Materia",
+    "fechaHora": "Fecha y hora",
+    "duracion": "Duración (minutos)",
+    "modalidad": "Modalidad",
+    "elegir": "Seleccione una opción",
+    "reservar": "Reservar",
+    "reservando": "Reservando...",
+    "errorTutor": "Seleccione un tutor.",
+    "errorMateria": "Seleccione una materia.",
+    "errorFecha": "Ingrese la fecha y la hora.",
+    "errorFechaPasada": "La fecha tiene que ser futura.",
+    "errorDuracion": "La duración debe estar entre 30 y 240 minutos.",
+    "revisarCampos": "Revise los campos marcados antes de reservar.",
+    "errorCargarDatos": "No se pudieron cargar los tutores y las materias.",
+    "errorReservar": "No se pudo reservar la sesión."
   },
   "disponibilidad": {
     "titulo": "Mi disponibilidad",
