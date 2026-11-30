@@ -1,0 +1,82 @@
+<main class="contenido">
+  <h1>{{ 'recursos.titulo' | translate }}</h1>
+
+  <p class="resumen" *ngIf="sesion() as s">
+    {{
+      'recursos.resumen'
+        | translate: { materia: s.nombreMateria, tutor: s.nombreTutor, fecha: (s.fechaHora | date: 'dd/MM/yyyy HH:mm') }
+    }}
+  </p>
+
+  <p class="alerta" role="alert" *ngIf="mensaje()">{{ mensaje() | translate }}</p>
+
+  <section class="panel">
+    <h2>{{ 'recursos.enlaces' | translate }}</h2>
+
+    <p class="vacio" *ngIf="recursos().length === 0">{{ 'recursos.sinRecursos' | translate }}</p>
+
+    <ul class="recursos" *ngIf="recursos().length > 0">
+      <li *ngFor="let recurso of recursos()">
+        <span class="enlace">
+          <a [href]="recurso.urlRecurso" target="_blank" rel="noopener noreferrer">
+            {{ recurso.titulo }}
+            <span class="solo-lectores">{{ 'recursos.otraPestana' | translate }}</span>
+          </a>
+          <span class="url">{{ recurso.urlRecurso }}</span>
+        </span>
+        <button
+          type="button"
+          class="peligro"
+          *ngIf="esTutor"
+          [attr.aria-label]="('comun.eliminar' | translate) + ' ' + recurso.titulo"
+          (click)="eliminar(recurso)"
+        >
+          {{ 'comun.eliminar' | translate }}
+        </button>
+      </li>
+    </ul>
+  </section>
+
+  <section class="panel" *ngIf="esTutor">
+    <h2>{{ 'recursos.agregar' | translate }}</h2>
+
+    <form [formGroup]="form" (ngSubmit)="agregar()" novalidate>
+      <div class="campo">
+        <label for="titulo">{{ 'recursos.nombre' | translate }}</label>
+        <input
+          id="titulo"
+          type="text"
+          maxlength="150"
+          formControlName="titulo"
+          [attr.aria-invalid]="invalido('titulo')"
+          [attr.aria-describedby]="invalido('titulo') ? 'titulo-error' : null"
+        />
+        <p class="campo-error" id="titulo-error" *ngIf="invalido('titulo')">
+          {{ 'recursos.errorTitulo' | translate }}
+        </p>
+      </div>
+
+      <div class="campo">
+        <label for="urlRecurso">{{ 'recursos.url' | translate }}</label>
+        <input
+          id="urlRecurso"
+          type="url"
+          maxlength="500"
+          placeholder="https://"
+          formControlName="urlRecurso"
+          [attr.aria-invalid]="invalido('urlRecurso')"
+          [attr.aria-describedby]="invalido('urlRecurso') ? 'urlRecurso-error' : null"
+        />
+        <p class="campo-error" id="urlRecurso-error" *ngIf="invalido('urlRecurso')">
+          {{ 'recursos.errorUrl' | translate }}
+        </p>
+      </div>
+
+      <div class="acciones">
+        <button type="submit" class="principal">{{ 'recursos.guardar' | translate }}</button>
+      </div>
+    </form>
+  </section>
+
+  <a class="secundario" routerLink="/sesiones">{{ 'recursos.volver' | translate }}</a>
+</main>

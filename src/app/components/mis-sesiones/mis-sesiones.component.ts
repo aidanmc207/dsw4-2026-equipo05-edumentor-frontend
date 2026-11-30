@@ -1,6 +1,6 @@
 import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AuthService } from '../../services/auth.service';
 import { SesionService } from '../../services/sesion.service';
@@ -8,7 +8,7 @@ import { AccionSesion, Sesion } from '../../models/sesion.model';
 
 @Component({
   selector: 'app-mis-sesiones',
-  imports: [CommonModule, TranslatePipe],
+  imports: [CommonModule, RouterLink, TranslatePipe],
   templateUrl: './mis-sesiones.component.html',
   styleUrl: './mis-sesiones.component.css',
 })
@@ -30,8 +30,14 @@ export class MisSesionesComponent implements OnInit {
     inject(DestroyRef).onDestroy(() => clearInterval(reloj));
   }
 
+  // El coordinador ve todas las sesiones (solo lectura); los demás, las suyas
+  esCoordinador = this.rol() === 'COORDINADOR';
+
   ngOnInit(): void {
-    this.sesionService.obtenerMisSesiones().subscribe({
+    const peticion = this.esCoordinador
+      ? this.sesionService.obtenerTodas()
+      : this.sesionService.obtenerMisSesiones();
+    peticion.subscribe({
       next: (data) => this.sesiones.set(data),
       error: (err) => this.mensaje.set(err?.error?.detail ?? 'sesiones.errorCargar'),
     });
@@ -49,9 +55,14 @@ export class MisSesionesComponent implements OnInit {
     return ahora >= inicio && ahora <= fin;
   }
 
+  // Los recursos tienen sentido desde que la sesión está confirmada
+  tieneRecursos(sesion: Sesion): boolean {
+    return !this.esCoordinador && ['CONFIRMED', 'IN_SESSION', 'COMPLETED', 'REVIEWED'].includes(sesion.estado);
+  }
+
   puedeCancelar(sesion: Sesion): boolean {
     if (sesion.estado === 'CONFIRMED') {
-      return true;
+      return !this.esCoordinador;
     }
     return sesion.estado === 'REQUESTED' && this.rol() === 'ESTUDIANTE';
   }

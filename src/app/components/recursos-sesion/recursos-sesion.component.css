@@ -1,0 +1,52 @@
+/* Los paneles, los campos y los botones vienen de styles.css */
+.contenido {
+  max-width: 44rem;
+}
+
+.resumen {
+  margin: -0.75rem 0 1.25rem;
+  color: var(--color-texto-suave);
+}
+
+/* Cada enlace va en un renglón del cuaderno */
+.recursos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recursos li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.recursos li:last-child {
+  border-bottom: 0;
+}
+
+.enlace {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.enlace a {
+  font-weight: 600;
+}
+
+.url {
+  overflow-wrap: anywhere;
+  color: var(--color-texto-suave);
+  font-size: 0.8rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}

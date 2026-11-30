@@ -63,23 +63,9 @@ a {
 
 /* Estilos comunes de las pantallas internas */
 .contenido {
-  position: relative;
-  max-width: 60rem;
+  max-width: 66rem;
   margin: 0 auto;
   padding: 1.75rem 1.5rem 2.5rem;
-}
-
-/* Margen rojo del cuaderno, a la izquierda de la columna de contenido (solo en pantallas anchas) */
-@media (min-width: 66rem) {
-  .contenido::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: -1.5rem;
-    width: 2px;
-    background: var(--color-margen);
-  }
 }
 
 /* Los títulos van subrayados dos veces, como en el cuaderno */
@@ -100,11 +86,19 @@ a {
   font-size: 1.125rem;
 }
 
-/* Una hoja de papel sobre la cuadrícula */
+/* Una hoja de papel sobre la cuadrícula, con el margen rojo del cuaderno dibujado adentro */
 .panel {
+  --margen-x: 1.25rem;
   margin-bottom: 1.5rem;
-  padding: 1.25rem 1.5rem;
-  background: var(--color-panel);
+  padding: 1.25rem 1.5rem 1.25rem calc(var(--margen-x) + 1.25rem);
+  background-color: var(--color-panel);
+  background-image: linear-gradient(
+    90deg,
+    transparent var(--margen-x),
+    var(--color-margen) var(--margen-x),
+    var(--color-margen) calc(var(--margen-x) + 2px),
+    transparent calc(var(--margen-x) + 2px)
+  );
   border: 1px solid var(--color-borde);
   border-radius: 2px;
   box-shadow:
@@ -151,8 +145,8 @@ a {
 .estado-IN_SESSION { --marcador-color: var(--resaltador-azul); }
 .estado-COMPLETED,
 .estado-REVIEWED { --marcador-color: var(--resaltador-verde); }
-.estado-REJECTED { --marcador-color: var(--resaltador-rosa); }
-.estado-CANCELLED { --marcador-color: var(--resaltador-gris); }
+.estado-REJECTED,
+.estado-CANCELLED { --marcador-color: var(--resaltador-rosa); }
 
 /* Tablas: renglones horizontales como en una hoja rayada */
 .tabla-scroll {
@@ -174,9 +168,11 @@ a {
 
 .tabla th,
 .tabla td {
-  padding: 0.5rem 0.6rem;
+  padding: 0.5rem 0.5rem;
   border-bottom: 1px solid var(--color-borde);
   text-align: left;
+  /* Cada dato en un solo renglón; si la tabla no cabe, se desplaza dentro de .tabla-scroll */
+  white-space: nowrap;
   vertical-align: middle;
 }
 
@@ -185,6 +181,10 @@ a {
   color: var(--color-primario);
   font-size: 0.8rem;
   font-weight: 700;
+}
+
+.tabla .acciones {
+  flex-wrap: nowrap;
 }
 
 .tabla tbody tr:hover td {
@@ -301,13 +301,8 @@ a:focus-visible {
   }
 
   .panel {
-    padding: 1rem;
-  }
-
-  /* En celular la tabla se desplaza de lado en vez de partir cada palabra */
-  .tabla th,
-  .tabla td {
-    white-space: nowrap;
+    --margen-x: 0.75rem;
+    padding: 1rem 1rem 1rem calc(var(--margen-x) + 1rem);
   }
 }
 
@@ -317,4 +312,19 @@ a.secundario {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
+}
+
+/* Texto que solo leen los lectores de pantalla */
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+::placeholder {
+  color: var(--color-texto-suave);
+  opacity: 1;
 }

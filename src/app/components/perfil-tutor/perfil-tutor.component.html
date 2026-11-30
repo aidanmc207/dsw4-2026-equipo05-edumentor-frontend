@@ -1,0 +1,37 @@
+<main class="contenido">
+  <p class="alerta" role="alert" *ngIf="mensaje()">{{ mensaje() | translate }}</p>
+
+  <ng-container *ngIf="tutor() as t">
+    <h1>{{ t.nombre }} {{ t.apellido }}</h1>
+
+    <section class="panel promedio">
+      <h2>{{ 'tutores.promedio' | translate }}</h2>
+      <p>
+        <app-estrellas [valor]="t.promedioCalificacion" />
+        <span class="marcador">{{ 'tutores.promedioDe' | translate: { promedio: (t.promedioCalificacion | number: '1.1-1') } }}</span>
+        <span class="total">{{ (t.totalEvaluaciones === 1 ? 'tutores.unaEvaluacion' : 'tutores.totalEvaluaciones') | translate: { n: t.totalEvaluaciones } }}</span>
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>{{ 'tutores.recibidas' | translate }}</h2>
+
+      <p class="vacio" *ngIf="evaluaciones().length === 0">{{ 'tutores.sinEvaluaciones' | translate }}</p>
+
+      <ul class="evaluaciones" *ngIf="evaluaciones().length > 0">
+        <li *ngFor="let evaluacion of evaluaciones()">
+          <p class="cabecera">
+            <app-estrellas [valor]="evaluacion.calificacionEstrellas" />
+            <span class="nota" aria-hidden="true">{{ evaluacion.calificacionEstrellas }} / 5</span>
+            <span class="fecha">{{ evaluacion.fechaEvaluacion | date: 'dd/MM/yyyy' }}</span>
+          </p>
+          <p class="comentario" [class.vacio]="!evaluacion.comentario">
+            {{ evaluacion.comentario || ('tutores.sinComentario' | translate) }}
+          </p>
+        </li>
+      </ul>
+    </section>
+  </ng-container>
+
+  <a class="secundario" routerLink="/tutores">{{ 'tutores.volver' | translate }}</a>
+</main>

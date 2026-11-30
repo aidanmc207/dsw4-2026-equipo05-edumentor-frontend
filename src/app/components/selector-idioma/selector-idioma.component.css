@@ -1,23 +1,16 @@
-
 select {
-  padding: 0.4rem 0.6rem;
-  border: 1px solid #767676;
-  border-radius: 4px;
+  min-height: 2rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid #7a849a;
+  border-radius: 2px;
   background: var(--color-panel);
   color: var(--color-texto);
   font: inherit;
 }
 
+/* Anillo de dos tonos: el blanco se ve sobre la franja azul y el azul sobre la hoja blanca */
 select:focus-visible {
-  outline: 3px solid var(--color-primario);
-  outline-offset: 2px;
-}
-
-.solo-lectores {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+  outline: 3px solid #fff;
+  outline-offset: 0;
+  box-shadow: 0 0 0 6px var(--color-primario);
 }

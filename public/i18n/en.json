@@ -1,10 +1,8 @@
 {
   "comun": {
     "idioma": "Language",
-    "guardar": "Save",
     "cancelar": "Cancel",
-    "eliminar": "Delete",
-    "cargando": "Loading..."
+    "eliminar": "Delete"
   },
   "menu": {
     "materias": "Subjects",
@@ -12,7 +10,9 @@
     "misSesiones": "My sessions",
     "reservar": "Book a session",
     "principal": "Main menu",
-    "cerrarSesion": "Sign out"
+    "cerrarSesion": "Sign out",
+    "tutores": "Tutors",
+    "sesiones": "Sessions"
   },
   "login": {
     "titulo": "Sign in",
@@ -72,7 +72,11 @@
     "completar": "Complete",
     "confirmarCancelar": "Cancel the {{materia}} session?",
     "errorCargar": "The sessions could not be loaded.",
-    "errorAccion": "The action could not be completed."
+    "errorAccion": "The action could not be completed.",
+    "evaluar": "Rate",
+    "recursos": "Resources",
+    "tituloTodas": "All sessions",
+    "descripcionTodas": "Tutoring sessions of all users"
   },
   "reserva": {
     "titulo": "Book a session",
@@ -147,5 +151,63 @@
     "errorGuardar": "The course could not be saved.",
     "errorEliminar": "The course could not be deleted.",
     "confirmarEliminar": "Delete {{codigo}} - {{nombre}}?"
+  },
+  "estrellas": {
+    "valor": "{{valor}} out of 5 stars",
+    "opcion": "{{n}} out of 5 stars"
+  },
+  "evaluacion": {
+    "titulo": "Rate session",
+    "resumen": "{{materia}} with {{tutor}}, on {{fecha}}.",
+    "calificacion": "Rating",
+    "comentario": "Comment (optional)",
+    "caracteres": "{{n}} of 500 characters",
+    "enviar": "Send rating",
+    "enviando": "Sending...",
+    "volver": "Back to my sessions",
+    "errorCalificacion": "Choose from 1 to 5 stars.",
+    "errorComentario": "The comment can have up to 500 characters.",
+    "revisarCampos": "Check the highlighted fields before sending.",
+    "errorSesion": "No completed session was found to rate.",
+    "errorEnviar": "The rating could not be saved.",
+    "errorYaEvaluada": "This session has already been rated."
+  },
+  "recursos": {
+    "titulo": "Session resources",
+    "resumen": "{{materia}} with {{tutor}}, on {{fecha}}.",
+    "enlaces": "Shared links",
+    "sinRecursos": "There are no resources in this session yet.",
+    "otraPestana": "(opens in a new tab)",
+    "agregar": "Add link",
+    "nombre": "Title",
+    "url": "Link",
+    "guardar": "Add",
+    "volver": "Back to my sessions",
+    "confirmarEliminar": "Delete the resource \"{{titulo}}\"?",
+    "errorTitulo": "The title is required and has at most 150 characters.",
+    "errorUrl": "The link must start with http:// or https:// and have at most 500 characters.",
+    "revisarCampos": "Check the highlighted fields before adding.",
+    "errorCargar": "The resources could not be loaded.",
+    "errorGuardar": "The resource could not be added.",
+    "errorEliminar": "The resource could not be deleted."
+  },
+  "tutores": {
+    "titulo": "Tutors",
+    "descripcion": "Tutors and their average rating",
+    "tutor": "Tutor",
+    "promedio": "Average",
+    "evaluaciones": "Ratings",
+    "perfil": "Profile",
+    "verPerfil": "View profile",
+    "sinTutores": "There are no tutors yet.",
+    "promedioDe": "{{promedio}} out of 5",
+    "totalEvaluaciones": "{{n}} ratings",
+    "recibidas": "Ratings received",
+    "sinEvaluaciones": "This tutor has no ratings yet.",
+    "sinComentario": "No comment.",
+    "volver": "Back to tutors",
+    "noEncontrado": "The tutor was not found.",
+    "errorCargar": "The tutors could not be loaded.",
+    "unaEvaluacion": "1 rating"
   }
 }

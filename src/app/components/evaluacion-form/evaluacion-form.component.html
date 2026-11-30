@@ -1,0 +1,75 @@
+<main class="contenido">
+  <h1>{{ 'evaluacion.titulo' | translate }}</h1>
+
+  <p class="alerta" role="alert" *ngIf="mensaje()">{{ mensaje() | translate }}</p>
+
+  <section class="panel" *ngIf="sesion() as s">
+    <p class="resumen">
+      {{
+        'evaluacion.resumen'
+          | translate: { materia: s.nombreMateria, tutor: s.nombreTutor, fecha: (s.fechaHora | date: 'dd/MM/yyyy HH:mm') }
+      }}
+    </p>
+
+    <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+      <!-- Las estrellas son botones de radio: se eligen con clic o con las flechas del teclado -->
+      <fieldset
+        class="calificacion"
+        [attr.aria-invalid]="invalido('calificacionEstrellas')"
+        [attr.aria-describedby]="invalido('calificacionEstrellas') ? 'calificacion-error' : null"
+      >
+        <legend>{{ 'evaluacion.calificacion' | translate }}</legend>
+        <div class="estrellas">
+          <ng-container *ngFor="let n of estrellas">
+            <input
+              class="solo-lectores"
+              type="radio"
+              [id]="'estrella-' + n"
+              [value]="n"
+              formControlName="calificacionEstrellas"
+            />
+            <label [for]="'estrella-' + n" [class.llena]="n <= (form.controls.calificacionEstrellas.value ?? 0)">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9z" />
+              </svg>
+              <span class="solo-lectores">{{ 'estrellas.opcion' | translate: { n: n } }}</span>
+            </label>
+          </ng-container>
+          <span class="valor" *ngIf="form.controls.calificacionEstrellas.value as valor" aria-hidden="true">
+            {{ valor }} / 5
+          </span>
+        </div>
+        <p class="campo-error" id="calificacion-error" *ngIf="invalido('calificacionEstrellas')">
+          {{ 'evaluacion.errorCalificacion' | translate }}
+        </p>
+      </fieldset>
+
+      <div class="campo">
+        <label for="comentario">{{ 'evaluacion.comentario' | translate }}</label>
+        <textarea
+          id="comentario"
+          rows="4"
+          maxlength="500"
+          formControlName="comentario"
+          [attr.aria-invalid]="invalido('comentario')"
+          [attr.aria-describedby]="invalido('comentario') ? 'comentario-error' : 'comentario-ayuda'"
+        ></textarea>
+        <p class="ayuda" id="comentario-ayuda">
+          {{ 'evaluacion.caracteres' | translate: { n: form.controls.comentario.value.length } }}
+        </p>
+        <p class="campo-error" id="comentario-error" *ngIf="invalido('comentario')">
+          {{ 'evaluacion.errorComentario' | translate }}
+        </p>
+      </div>
+
+      <div class="acciones">
+        <button type="submit" class="principal" [disabled]="enviando()">
+          {{ (enviando() ? 'evaluacion.enviando' : 'evaluacion.enviar') | translate }}
+        </button>
+        <a class="secundario" routerLink="/sesiones">{{ 'evaluacion.volver' | translate }}</a>
+      </div>
+    </form>
+  </section>
+
+  <a class="secundario" routerLink="/sesiones" *ngIf="!sesion() && mensaje()">{{ 'evaluacion.volver' | translate }}</a>
+</main>
