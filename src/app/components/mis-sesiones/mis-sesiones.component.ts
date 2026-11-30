@@ -1,6 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AuthService } from '../../services/auth.service';
 import { SesionService } from '../../services/sesion.service';
@@ -8,7 +8,7 @@ import { AccionSesion, Sesion } from '../../models/sesion.model';
 
 @Component({
   selector: 'app-mis-sesiones',
-  imports: [CommonModule, TranslatePipe],
+  imports: [CommonModule, RouterLink, TranslatePipe],
   templateUrl: './mis-sesiones.component.html',
   styleUrl: './mis-sesiones.component.css',
 })
@@ -39,6 +39,11 @@ export class MisSesionesComponent implements OnInit {
     const fin = new Date(inicio.getTime() + sesion.duracionMinutos * 60000);
     const ahora = new Date();
     return ahora >= inicio && ahora <= fin;
+  }
+
+  // Los recursos tienen sentido desde que la sesión está confirmada
+  tieneRecursos(sesion: Sesion): boolean {
+    return ['CONFIRMED', 'IN_SESSION', 'COMPLETED', 'REVIEWED'].includes(sesion.estado);
   }
 
   puedeCancelar(sesion: Sesion): boolean {

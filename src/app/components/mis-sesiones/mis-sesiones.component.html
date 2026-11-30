@@ -66,6 +66,16 @@
                     {{ 'sesiones.completar' | translate }}
                   </button>
                 </ng-container>
+                <a
+                  class="principal"
+                  *ngIf="rol() === 'ESTUDIANTE' && sesion.estado === 'COMPLETED'"
+                  [routerLink]="['/sesiones', sesion.id, 'evaluar']"
+                >
+                  {{ 'sesiones.evaluar' | translate }}
+                </a>
+                <a class="secundario" *ngIf="tieneRecursos(sesion)" [routerLink]="['/sesiones', sesion.id, 'recursos']">
+                  {{ 'sesiones.recursos' | translate }}
+                </a>
                 <button type="button" class="peligro" *ngIf="puedeCancelar(sesion)" (click)="cancelar(sesion)">
                   {{ 'sesiones.cancelar' | translate }}
                 </button>
