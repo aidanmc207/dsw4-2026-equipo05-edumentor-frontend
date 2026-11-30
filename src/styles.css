@@ -64,13 +64,13 @@ a {
 /* Estilos comunes de las pantallas internas */
 .contenido {
   position: relative;
-  max-width: 60rem;
+  max-width: 66rem;
   margin: 0 auto;
   padding: 1.75rem 1.5rem 2.5rem;
 }
 
 /* Margen rojo del cuaderno, a la izquierda de la columna de contenido (solo en pantallas anchas) */
-@media (min-width: 66rem) {
+@media (min-width: 72rem) {
   .contenido::before {
     content: '';
     position: absolute;
@@ -174,9 +174,11 @@ a {
 
 .tabla th,
 .tabla td {
-  padding: 0.5rem 0.6rem;
+  padding: 0.5rem 0.5rem;
   border-bottom: 1px solid var(--color-borde);
   text-align: left;
+  /* Cada dato en un solo renglón; si la tabla no cabe, se desplaza dentro de .tabla-scroll */
+  white-space: nowrap;
   vertical-align: middle;
 }
 
@@ -185,6 +187,10 @@ a {
   color: var(--color-primario);
   font-size: 0.8rem;
   font-weight: 700;
+}
+
+.tabla .acciones {
+  flex-wrap: nowrap;
 }
 
 .tabla tbody tr:hover td {
@@ -302,12 +308,6 @@ a:focus-visible {
 
   .panel {
     padding: 1rem;
-  }
-
-  /* En celular la tabla se desplaza de lado en vez de partir cada palabra */
-  .tabla th,
-  .tabla td {
-    white-space: nowrap;
   }
 }
 
