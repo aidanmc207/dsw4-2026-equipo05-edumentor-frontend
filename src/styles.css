@@ -318,3 +318,18 @@ a.secundario {
   align-items: center;
   text-decoration: none;
 }
+
+/* Texto que solo leen los lectores de pantalla */
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+::placeholder {
+  color: var(--color-texto-suave);
+  opacity: 1;
+}
