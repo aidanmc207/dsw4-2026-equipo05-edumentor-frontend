@@ -12,7 +12,8 @@
     "misSesiones": "Mis sesiones",
     "reservar": "Reservar sesión",
     "principal": "Menú principal",
-    "cerrarSesion": "Cerrar sesión"
+    "cerrarSesion": "Cerrar sesión",
+    "tutores": "Tutores"
   },
   "login": {
     "titulo": "Iniciar sesión",
@@ -72,7 +73,9 @@
     "completar": "Completar",
     "confirmarCancelar": "¿Cancelar la sesión de {{materia}}?",
     "errorCargar": "No se pudieron cargar las sesiones.",
-    "errorAccion": "No se pudo completar la acción."
+    "errorAccion": "No se pudo completar la acción.",
+    "evaluar": "Evaluar",
+    "recursos": "Recursos"
   },
   "reserva": {
     "titulo": "Reservar sesión",
@@ -147,5 +150,63 @@
     "errorGuardar": "No se pudo guardar la materia.",
     "errorEliminar": "No se pudo eliminar la materia.",
     "confirmarEliminar": "¿Eliminar {{codigo}} - {{nombre}}?"
+  },
+  "estrellas": {
+    "valor": "{{valor}} de 5 estrellas",
+    "opcion": "{{n}} de 5 estrellas"
+  },
+  "evaluacion": {
+    "titulo": "Evaluar sesión",
+    "resumen": "{{materia}} con {{tutor}}, el {{fecha}}.",
+    "calificacion": "Calificación",
+    "comentario": "Comentario (opcional)",
+    "caracteres": "{{n}} de 500 caracteres",
+    "enviar": "Enviar evaluación",
+    "enviando": "Enviando...",
+    "volver": "Volver a mis sesiones",
+    "errorCalificacion": "Elija de 1 a 5 estrellas.",
+    "errorComentario": "El comentario puede tener hasta 500 caracteres.",
+    "revisarCampos": "Revise los campos marcados antes de enviar.",
+    "errorSesion": "No se encontró una sesión completada para evaluar.",
+    "errorEnviar": "No se pudo guardar la evaluación.",
+    "errorYaEvaluada": "Esta sesión ya fue evaluada."
+  },
+  "recursos": {
+    "titulo": "Recursos de la sesión",
+    "resumen": "{{materia}} con {{tutor}}, el {{fecha}}.",
+    "enlaces": "Enlaces compartidos",
+    "sinRecursos": "Todavía no hay recursos en esta sesión.",
+    "otraPestana": "(se abre en otra pestaña)",
+    "agregar": "Agregar enlace",
+    "nombre": "Título",
+    "url": "Enlace",
+    "guardar": "Agregar",
+    "volver": "Volver a mis sesiones",
+    "confirmarEliminar": "¿Eliminar el recurso \"{{titulo}}\"?",
+    "errorTitulo": "El título es obligatorio y tiene máximo 150 caracteres.",
+    "errorUrl": "El enlace debe empezar con http:// o https:// y tener máximo 500 caracteres.",
+    "revisarCampos": "Revise los campos marcados antes de agregar.",
+    "errorCargar": "No se pudieron cargar los recursos.",
+    "errorGuardar": "No se pudo agregar el recurso.",
+    "errorEliminar": "No se pudo eliminar el recurso."
+  },
+  "tutores": {
+    "titulo": "Tutores",
+    "descripcion": "Tutores y su calificación promedio",
+    "tutor": "Tutor",
+    "promedio": "Promedio",
+    "evaluaciones": "Evaluaciones",
+    "perfil": "Perfil",
+    "verPerfil": "Ver perfil",
+    "sinTutores": "Todavía no hay tutores registrados.",
+    "promedioDe": "{{promedio}} de 5",
+    "totalEvaluaciones": "{{n}} evaluaciones",
+    "recibidas": "Evaluaciones recibidas",
+    "sinEvaluaciones": "Este tutor todavía no tiene evaluaciones.",
+    "sinComentario": "Sin comentario.",
+    "volver": "Volver a tutores",
+    "noEncontrado": "No se encontró el tutor.",
+    "errorCargar": "No se pudieron cargar los tutores.",
+    "unaEvaluacion": "1 evaluación"
   }
 }
