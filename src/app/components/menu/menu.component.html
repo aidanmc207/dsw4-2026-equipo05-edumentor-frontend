@@ -7,6 +7,12 @@
       <li *ngIf="rol() === 'TUTOR'">
         <a routerLink="/disponibilidad" routerLinkActive="activo">{{ 'menu.miDisponibilidad' | translate }}</a>
       </li>
+      <li *ngIf="rol() === 'ESTUDIANTE' || rol() === 'TUTOR'">
+        <a routerLink="/sesiones" routerLinkActive="activo">{{ 'menu.misSesiones' | translate }}</a>
+      </li>
+      <li *ngIf="rol() === 'ESTUDIANTE'">
+        <a routerLink="/reservar" routerLinkActive="activo">{{ 'menu.reservar' | translate }}</a>
+      </li>
     </ul>
   </nav>
 
